@@ -20,20 +20,20 @@ runs:
   steps:
     - name: Get Go cache paths and keys
       id: cache-info
-      uses: capnspacehook/cache-go/common@master
+      uses: capnspacehook/cache-go/common@3d98a5214642ccefe01a64954e86976fce90576d # v2.0.3
       with:
         mod-key: ${{ inputs.mod-key }}
         build-key: ${{ inputs.build-key }}
         fuzz-corpus-key: ${{ inputs.fuzz-corpus-key }}
 
     - name: Save Go module cache
-      uses: actions/cache/save@v6
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         key: ${{ steps.cache-info.outputs.mod-key }}
         path: ${{ steps.cache-info.outputs.mod-path }}
 
     - name: Save Go build cache
-      uses: actions/cache/save@v6
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         key: ${{ steps.cache-info.outputs.build-key }}
         # this will only match files in the build cache and ignore 
@@ -42,7 +42,7 @@ runs:
 
     - name: Save Go fuzz corpus
       if: inputs.cache-fuzz-corpus == 'true'
-      uses: actions/cache/save@v6
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         key: ${{ steps.cache-info.outputs.fuzz-key }}
         path: ${{ steps.cache-info.outputs.fuzz-path }}
