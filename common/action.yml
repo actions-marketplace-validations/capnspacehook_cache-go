@@ -65,7 +65,7 @@ runs:
         GO_VERSION="$(go version | grep -Po '\d\.\d\d\.\d+')"
 
         if [[ -z $MOD_KEY ]]; then
-          MOD_KEY="${{ github.job }}-mod-${{ runner.os }}-${{ hashFiles('**/go.sum') }}-${{ github.run_id }}-${{ github.run_attempt }}"
+          MOD_KEY="mod-${{ runner.os }}-${{ hashFiles('**/go.sum') }}-${{ github.run_id }}-${{ github.run_attempt }}"
           MOD_RESTORE_KEY="${{ github.job }}-mod-${{ runner.os }}-"
         fi
         if [[ -z $BUILD_KEY ]]; then
