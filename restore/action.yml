@@ -40,7 +40,7 @@ runs:
   steps:
     - name: Get Go cache paths and keys
       id: cache-info
-      uses: capnspacehook/cache-go/common@3d98a5214642ccefe01a64954e86976fce90576d # v2.0.3
+      uses: capnspacehook/cache-go/common@382ff11448c0c4c1bf67b7d873ad1881a679f4e4
       with:
         mod-key: ${{ inputs.mod-key }}
         mod-restore-key: ${{ inputs.mod-restore-key }}
